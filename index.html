@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>曜 | ChatGPT 导出记录拆分器</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">曜</div>
+      <div class="title">
+        <div class="h1">ChatGPT 导出记录拆分器</div>
+        <div class="sub">把导出的 conversations.json 拆成你想要的“窗口”或“模型”合集，离线本地完成，不上传任何内容。</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="row">
+        <div class="col">
+          <div class="label">导入</div>
+          <div class="hint">优先选择 export 里那个 <b>conversations.json</b>；如果你只有 zip，也可以直接选 zip。</div>
+          <div class="fileRow">
+            <input id="fileInput" type="file" accept=".json,.zip,application/json,application/zip" />
+            <button id="demoBtn" class="ghost" type="button" title="用一个小样例测试界面">载入示例</button>
+          </div>
+          <div id="loadStatus" class="status muted">还没导入文件。</div>
+        </div>
+        <div class="col right">
+          <div class="label">导出</div>
+          <div class="hint">你选好后，直接生成文件下载。多个文件会打包为 zip。</div>
+          <div class="exportRow">
+            <select id="exportType">
+              <option value="json">conversations.json（子集）</option>
+              <option value="md_one">Markdown（合并成一个文件）</option>
+              <option value="md_zip">Markdown（每个窗口一个文件 + zip）</option>
+            </select>
+            <button id="exportBtn" class="primary" type="button" disabled>导出所选</button>
+          </div>
+          <div id="exportStatus" class="status muted"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <div class="cardHead">
+          <div>
+            <div class="h2">筛选</div>
+            <div class="hint">按“窗口（会话）”或“模型”来挑。</div>
+          </div>
+          <button id="clearBtn" class="ghost" type="button" disabled>清空选择</button>
+        </div>
+
+        <div class="filters">
+          <div class="filterBlock">
+            <div class="label">按模型</div>
+            <div id="modelsBox" class="chips muted">导入后会显示模型列表。</div>
+          </div>
+          <div class="filterBlock">
+            <div class="label">按标题搜索（窗口）</div>
+            <input id="searchInput" type="text" placeholder="比如：安慰与承诺 / 安卓读屏 / 路由…" disabled />
+          </div>
+        </div>
+
+        <div class="meta" id="metaBox"></div>
+      </section>
+
+      <section class="card">
+        <div class="cardHead">
+          <div>
+            <div class="h2">窗口列表</div>
+            <div class="hint">点一下选中；再点取消。支持多选。</div>
+          </div>
+          <div class="pill" id="selPill">已选 0</div>
+        </div>
+
+        <div id="listBox" class="list muted">导入 conversations.json 后，这里会出现窗口列表。</div>
+      </section>
+    </section>
+
+    <section class="card footnote">
+      <div class="small">
+        小提醒：ChatGPT 的导出格式不同版本会略有差异，这个工具会尽量自动兼容。如果你发现某些对话没有显示模型名，那通常是导出里没带该字段。
+      </div>
+    </section>
+  </main>
+
+  <script src="./vendor/jszip.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
